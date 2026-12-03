@@ -30,6 +30,7 @@ class FakeProvider:
 
 
 @pytest.mark.spec("CONN-UPTIME-KUMA-AGENT-SERVICE-HEALTH-R001")
+@pytest.mark.spec("CONN-UPTIME-KUMA-AGENT-SERVICE-HEALTH-R002")
 @pytest.mark.spec("CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R003")
 def test_served_health_contract():
     from scion_sdk.access_contract import parse_access_contracts
@@ -70,7 +71,7 @@ def test_served_health_contract():
     rows = json.loads(result.content[0].text)
     assert rows == fixture
     assert rows == json.loads(
-        (ROOT / "tests/recordings/service_health.json").read_text()
+        (ROOT / "tests/recordings/monitor.json").read_text()
     )
     assert rows[1]["status"] == "unknown"
     assert "private" not in str(rows)

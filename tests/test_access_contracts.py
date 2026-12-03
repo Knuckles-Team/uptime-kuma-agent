@@ -67,3 +67,43 @@ def test_monitor_and_heartbeat_contracts():
     beats = [b for group in by_monitor.values() for b in group]
     assert beats and {f for _, f in heartbeats.predicates} <= set(beats[0])
     assert heartbeats.key_field in beats[0]
+
+
+@pytest.mark.spec("CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R005")
+def test_competency_contracts_certified():
+    """Every declared contract names a served tool and its recording satisfies it."""
+    from uptime_kuma_agent.mcp_server import get_mcp_instance
+
+    contracts = parse_access_contracts(
+        (ROOT / "uptime_kuma_agent/ontology/access_contracts.ttl").read_text()
+    )
+    assert {c.entity for c in contracts} == {"monitor", "uptimemonitor", "heartbeatstat"}
+
+    async def served():
+        with (
+            patch(
+                "sys.argv", ["connector", "--transport", "stdio", "--auth-type", "none"]
+            ),
+            patch(
+                "uptime_kuma_agent.mcp_server.get_client",
+                return_value=RecordingProvider(),
+            ),
+        ):
+            server, _, _ = get_mcp_instance()
+            async with Client(server) as client:
+                return {t.name for t in await client.list_tools()}
+
+    tools = asyncio.run(served())
+    for contract in contracts:
+        assert contract.access_kind == "mcp_tool"
+        assert contract.operation in tools
+        recording = json.loads(
+            (ROOT / f"tests/recordings/{contract.entity}.json").read_text()
+        )
+        if isinstance(recording, dict):
+            recording = [row for group in recording.values() for row in group]
+        assert recording
+        fields = {field for _, field in contract.predicates}
+        for row in recording:
+            assert contract.key_field in row
+            assert fields <= set(row)
