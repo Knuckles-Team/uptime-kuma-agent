@@ -144,8 +144,8 @@ def test_mcp_server_main_block():
     mock_args.transport = "stdio"
 
     with patch(
-        "scion_sdk.mcp.server.create_mcp_server",
-        return_value=(mock_args, mock_mcp, []),
+        "scion_sdk.connector.build_server",
+        return_value=(mock_args, mock_mcp),
     ):
         with patch("sys.argv", ["mcp_server.py"]):
             runpy.run_path(str(Path(mcp_server_module.__file__)), run_name="__main__")

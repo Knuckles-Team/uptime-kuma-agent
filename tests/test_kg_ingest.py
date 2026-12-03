@@ -12,9 +12,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from uptime_kuma_agent.kg_ingest import (
+    CONTRACT,
     ingest_documents,
     ingest_entities,
     ingest_monitors,
@@ -26,6 +27,9 @@ class _FakeTransport:
 
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:  # noqa: V107
         return SimpleNamespace(
@@ -97,7 +101,7 @@ async def test_ingest_monitors_maps_monitor_and_heartbeats(ingest):
     request = transport.requests[0]
     by_id = {record.record_id: record for record in request.records}
     mon = by_id["uptimekuma:monitor:3"]
-    assert mon.mapping_reference.endswith("/UptimeMonitor")
+    assert mon.mapping_reference.endswith("#UptimeMonitor")
     assert mon.payload["monitorType"] == "http"
     assert mon.payload["monitorUrl"] == "https://api.example/health"
     assert mon.payload["checkInterval"] == 60
@@ -106,7 +110,7 @@ async def test_ingest_monitors_maps_monitor_and_heartbeats(ingest):
     hb_ids = [k for k in by_id if k.startswith("uptimekuma:heartbeat:3:")]
     assert len(hb_ids) == 2
     up = by_id["uptimekuma:heartbeat:3:2026-07-04T10-00-00"]
-    assert up.mapping_reference.endswith("/HeartbeatStat")
+    assert up.mapping_reference.endswith("#HeartbeatStat")
     assert up.payload["heartbeatStatus"] == 1
     assert up.payload["ping"] == 12.5
     assert all(
@@ -135,7 +139,7 @@ async def test_ingest_documents_writes_document_nodes(ingest):
     assert res == {"nodes": 1, "edges": 0}
     request = transport.requests[0]
     node = request.records[0]
-    assert node.mapping_reference.endswith("/Document")
+    assert node.mapping_reference.endswith("#Document")
     assert node.payload["text"] == "monitor api is degraded"
 
 
