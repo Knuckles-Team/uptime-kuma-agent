@@ -77,7 +77,11 @@ def test_competency_contracts_certified():
     contracts = parse_access_contracts(
         (ROOT / "uptime_kuma_agent/ontology/access_contracts.ttl").read_text()
     )
-    assert {c.entity for c in contracts} == {"monitor", "uptimemonitor", "heartbeatstat"}
+    assert {c.entity for c in contracts} == {
+        "monitor",
+        "uptimemonitor",
+        "heartbeatstat",
+    }
 
     async def served():
         with (

@@ -14,9 +14,9 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
