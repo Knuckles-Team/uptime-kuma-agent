@@ -14,6 +14,7 @@ not monitor health or its access contract.
 ## Delivery mapping
 
 Component: uptime-kuma-agent connector
+Part: conn.infra.uptime-kuma-agent — uptime-kuma-agent
 
 Code: ../../uptime_kuma_agent/__init__.py
 

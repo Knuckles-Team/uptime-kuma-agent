@@ -9,6 +9,7 @@ The `uptime-kuma` server serves its packaged skills, prompts and ontology to any
 ## Delivery mapping
 
 Component: uptime-kuma-agent connector
+Part: conn.infra.uptime-kuma-agent — uptime-kuma-agent
 
 Code: ../../uptime_kuma_agent/__init__.py
 
