@@ -31,7 +31,7 @@ class _FakeTransport:
     async def accepted_contract(self, _connector: str) -> AcceptedContract:
         return AcceptedContract(CONTRACT.digest)
 
-    async def source_status(self, connector: str, stream: str) -> Any:  # noqa: V107
+    async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
             connector=connector, stream=stream, accepted_checkpoint=None
         )
@@ -43,7 +43,7 @@ class _FakeTransport:
             relationship_count=len(request.relationships),
         )
 
-    async def store_blob(self, data: bytes) -> str:  # noqa: V107
+    async def store_blob(self, data: bytes) -> str:
         raise AssertionError("this connector's ingestion carries no media")
 
 

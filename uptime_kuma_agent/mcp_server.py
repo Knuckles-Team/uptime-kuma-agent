@@ -97,7 +97,7 @@ def register_ingest_tools(mcp: FastMCP):
 
         try:
             opts = _json.loads(params_json) if params_json else {}
-        except Exception:  # noqa: BLE001
+        except Exception:
             return {"error": "Operation failed"}
 
         monitors = client.get_monitors()
@@ -112,7 +112,7 @@ def register_ingest_tools(mcp: FastMCP):
         if opts.get("include_heartbeats"):
             try:
                 heartbeats = client.get_heartbeats()
-            except Exception as e:  # noqa: BLE001 — heartbeats optional/best-effort
+            except Exception as e:  # heartbeats optional/best-effort
                 logger.warning("get_heartbeats failed: error_type=%s", type(e).__name__)
                 heartbeats = None
 
