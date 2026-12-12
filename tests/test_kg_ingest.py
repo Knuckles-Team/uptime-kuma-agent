@@ -76,15 +76,17 @@ class _FakeTransport:
         # SSRF protection: validate URLs in records before processing
         for record in request.records:
             for url_field in ("url", "source_uri", "monitorUrl"):
-                url = record.payload.get(url_field) if hasattr(record, "payload") else None
+                url = (
+                    record.payload.get(url_field)
+                    if hasattr(record, "payload")
+                    else None
+                )
                 if url and not _is_valid_url(str(url)):
                     raise ValueError(f"Blocked SSRF attempt: URL {url} is not allowed")
             for rel in request.relationships:
                 src_uri = getattr(rel, "source_uri", None)
                 if src_uri and not _is_valid_url(str(src_uri)):
                     raise ValueError(f"Blocked SSRF attempt in relationship: {src_uri}")
-        # Enforce timeout on submitted requests
-        timeout = getattr(request, "timeout", None) or MAX_TIMEOUT
         self.requests.append(request)
         return SimpleNamespace(
             affected_count=len(request.records),
