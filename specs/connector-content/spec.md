@@ -85,3 +85,32 @@ Searched `specs/` of `uptime-kuma-agent` with `git grep` for the terms of this s
 | FR-003 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R003` | plan.md Production caller chain | T-003 | tests/test_service_health.py::test_served_health_contract |
 | FR-004 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-004 | tests/test_access_contracts.py::test_monitor_and_heartbeat_contracts |
 | FR-005 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R007` | plan.md Production caller chain | T-006 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+
+## Cross-connector use cases
+
+### CQ-1 Which business services have an uptime monitor?
+
+Joins UptimeMonitor from uptime-kuma-agent with CmdbBusinessService from servicenow-api and FactSheet from leanix-agent.
+
+- Join keys: the shared service key `service:{name}` of the service-slo-link contract; the business service name is the anchor and the monitor name is the reference.
+- OWL: `uptimekuma:observesService` is a sub-property of `core:observesService` with domain `UptimeMonitor` and range `core:LinkKey`; the engine derives the join over `hasLinkKey`.
+- SHACL: each UptimeMonitor has at most one observesService; the key matches `service:[a-z0-9-]+`.
+- UQL: match (s:CmdbBusinessService)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(m:UptimeMonitor) return s.name, m.name
+
+### CQ-2 Which monitored services have no dashboard?
+
+Joins UptimeMonitor from uptime-kuma-agent with Dashboard from grafana-mcp and Deployment from container-manager-mcp.
+
+- Join keys: the shared service key `service:{name}`; the deployment service name is the anchor.
+- OWL: `core:observesService` is derived over the key for both observing classes; a service with no Dashboard reference is the open case.
+- SHACL: a key node has a contract and a key property, both strings, and at least one anchor.
+- UQL: match (p:Deployment)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(m:UptimeMonitor) where not exists ((d:Dashboard)-[:observesService]->(k)) return p.name
+
+### CQ-3 Which services are monitored and traced?
+
+Joins UptimeMonitor from uptime-kuma-agent with Trace from langfuse-agent and FactSheet from leanix-agent.
+
+- Join keys: the shared service key `service:{name}`; the fact sheet name is the anchor.
+- OWL: `core:observesService` links each observing record to the same key node as the fact sheet.
+- SHACL: a monitor name that is no service name emits no key edge.
+- UQL: match (f:FactSheet)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(m:UptimeMonitor), (k)<-[:observesService]-(t:Trace) return f.name, m.name, count(t)
