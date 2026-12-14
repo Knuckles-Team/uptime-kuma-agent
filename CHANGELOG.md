@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- The monitor source links each monitor to the service its name carries through the `service-slo-link` contract (reference edge `observesService`) (CONN-UPTIME-KUMA-AGENT-SERVICE-HEALTH-R003).
+
+### Changed
+- Moved to scion-sdk 0.17.
+
 ## [2.3.11] - 2026-12-03
 
 ### Changed

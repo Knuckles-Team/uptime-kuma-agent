@@ -65,6 +65,13 @@
     rdfs:domain :UptimeMonitor ;
     rdfs:range core:StatusPage .
 
+:observesService a owl:ObjectProperty ;
+    rdfs:subPropertyOf core:observesService ;
+    rdfs:label "observes service" ;
+    rdfs:comment "Links an UptimeMonitor to the shared service key of the service its name carries (service-slo-link, reference)." ;
+    rdfs:domain :UptimeMonitor ;
+    rdfs:range core:LinkKey .
+
 # --- fields (owl:DatatypeProperty) ---
 
 :monitorType a owl:DatatypeProperty ;

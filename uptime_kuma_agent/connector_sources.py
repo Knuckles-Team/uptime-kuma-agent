@@ -23,6 +23,14 @@ SOURCES: tuple[Any, ...] = (
             "doc_type": "uptimekuma",
         },
         records_path="",
+        edges=[
+            {
+                "relationship": "observesService",
+                "target_field": "name",
+                "contract": "service-slo-link",
+                "role": "reference",
+            },
+        ],
         server="uptime-mcp",
         text_field="url",
         title_field="name",
