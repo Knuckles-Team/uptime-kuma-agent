@@ -206,7 +206,11 @@ def test_sdk_loader_preserves_explicit_source_mapping_and_resource_contracts():
             source = sources[entry["source_id"]]
             assert source.tools == (entry["tool"],)
             for field, value in entry.items():
-                if field not in {"tool", "mapping"}:
+                if field == "edges":
+                    assert [
+                        edge.model_dump(exclude_unset=True) for edge in source.edges
+                    ] == value
+                elif field not in {"tool", "mapping"}:
                     assert getattr(source, field) == value
     assert set(actual.schema_mappings) == set(declared.SCHEMA_MAPPINGS)
     for name, mapping in declared.SCHEMA_MAPPINGS.items():
