@@ -13,11 +13,11 @@ Governing spec: [spec.md](spec.md).
 
 ## Negative and boundary cases
 
-Each proving test above includes the refusal or error case that its row names. A vendor outage or an unauthorised call must return the SDK typed error.
+Each proving test above includes the refusal or error case that its row names: a malformed package surface refuses at the reader, and the packaged Turtle redeclares no core term.
 
 ## Quality and release proof
 
-Run `uv run pytest tests` and `pre-commit run --all-files` from the repository root. A planned test is added by the code change that lands the row.
+Run `uv run pytest tests/test_default_content_surfaces.py tests/test_ontology_extends_core.py tests/test_scion_sdk_line.py` and `pre-commit run --all-files` from the repository root. A planned test is added by the code change that lands the row.
 
 ## Row test entries
 

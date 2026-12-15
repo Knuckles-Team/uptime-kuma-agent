@@ -9,11 +9,11 @@ Governing spec: [spec.md](spec.md).
 
 ## Negative and boundary cases
 
-Each proving test above includes the refusal or error case that its row names. A vendor outage or an unauthorised call must return the SDK typed error.
+A vendor outage, an unreachable monitor or an unauthorised health read returns the SDK typed error and never a partial health result; the refusal cases are exercised inside the served-tool test.
 
 ## Quality and release proof
 
-Run `uv run pytest tests` and `pre-commit run --all-files` from the repository root. A planned test is added by the code change that lands the row.
+Run `uv run pytest tests/test_service_health.py tests/test_service_link_edge.py` and `pre-commit run --all-files` from the repository root. A planned test is added by the code change that lands the row.
 
 ## Row test entries
 

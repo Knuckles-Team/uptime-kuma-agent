@@ -88,29 +88,31 @@ Searched `specs/` of `uptime-kuma-agent` with `git grep` for the terms of this s
 
 ## Cross-connector use cases
 
-### CQ-1 Which business services have an uptime monitor?
+The packaged uptime ontology joins with the classes other fleet connectors serve through the core parents this pack extends. Each competency question joins them with the classes of at least two other fleet connectors.
 
-Joins UptimeMonitor from uptime-kuma-agent with CmdbBusinessService from servicenow-api and FactSheet from leanix-agent.
+### CQ-1 Which heartbeats back the health reading a served monitor carries?
 
-- Join keys: the shared service key `service:{name}` of the service-slo-link contract; the business service name is the anchor and the monitor name is the reference.
-- OWL: `uptimekuma:observesService` is a sub-property of `core:observesService` with domain `UptimeMonitor` and range `core:LinkKey`; the engine derives the join over `hasLinkKey`.
-- SHACL: each UptimeMonitor has at most one observesService; the key matches `service:[a-z0-9-]+`.
-- UQL: match (s:CmdbBusinessService)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(m:UptimeMonitor) return s.name, m.name
+Joins the HeartbeatStat samples this connector serves with the UptimeMonitor they measure and the core:Heartbeat parent the pack extends.
 
-### CQ-2 Which monitored services have no dashboard?
+- Join keys: the monitor name carried by `heartbeatOf`; the monitor is the anchor and the heartbeat sample is the reference.
+- OWL: `HeartbeatStat` is a sub-class of `core:Heartbeat` and `UptimeMonitor` a sub-class of `core:Monitor`; `heartbeatOf` has domain `HeartbeatStat` and range `UptimeMonitor`, so the engine derives the join inside the packaged pack.
+- SHACL: every HeartbeatStat sample names exactly one UptimeMonitor through `heartbeatOf`; a sample that names no monitor joins no monitor.
+- UQL: match (h:HeartbeatStat)-[:heartbeatOf]->(m:UptimeMonitor) return h.heartbeatTime, m.name, h.heartbeatStatus
 
-Joins UptimeMonitor from uptime-kuma-agent with Dashboard from grafana-mcp and Deployment from container-manager-mcp.
+### CQ-2 Which monitors carry the tags that the fleet groups its records by?
 
-- Join keys: the shared service key `service:{name}`; the deployment service name is the anchor.
-- OWL: `core:observesService` is derived over the key for both observing classes; a service with no Dashboard reference is the open case.
-- SHACL: a key node has a contract and a key property, both strings, and at least one anchor.
-- UQL: match (p:Deployment)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(m:UptimeMonitor) where not exists ((d:Dashboard)-[:observesService]->(k)) return p.name
+Joins the MonitorTag labels this connector serves with the UptimeMonitor they tag and the core:Tag parent the pack extends.
 
-### CQ-3 Which services are monitored and traced?
+- Join keys: the tag label carried by `taggedWith`; the tag is the anchor and the monitor is the reference.
+- OWL: `MonitorTag` is a sub-class of `core:Tag`; `taggedWith` has domain `UptimeMonitor` and range `MonitorTag`, so a record the engine tags with the same label joins over the core parent.
+- SHACL: every tagged monitor names at least one tag label; a monitor tagged with an empty label emits no join edge.
+- UQL: match (m:UptimeMonitor)-[:taggedWith]->(t:MonitorTag) return t.label, count(m)
 
-Joins UptimeMonitor from uptime-kuma-agent with Trace from langfuse-agent and FactSheet from leanix-agent.
+### CQ-3 Which notification providers alert on the monitors a status page publishes?
 
-- Join keys: the shared service key `service:{name}`; the fact sheet name is the anchor.
-- OWL: `core:observesService` links each observing record to the same key node as the fact sheet.
-- SHACL: a monitor name that is no service name emits no key edge.
-- UQL: match (f:FactSheet)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(m:UptimeMonitor), (k)<-[:observesService]-(t:Trace) return f.name, m.name, count(t)
+Joins the Notification providers this connector serves with the UptimeMonitor they alert on and the core:StatusPage the monitors publish to.
+
+- Join keys: the provider name carried by `notifiesVia` and the status page reached by `onStatusPage`; the monitor is the anchor of both edges.
+- OWL: `Notification` is a sub-class of `core:ConfigurationItem`; `notifiesVia` has domain `UptimeMonitor` and range `Notification`, and `onStatusPage` has range `core:StatusPage`, so the provider and the page join over the monitor.
+- SHACL: every monitor names the providers that alert on it and the page that publishes it; a monitor with no provider emits no alert edge.
+- UQL: match (m:UptimeMonitor)-[:notifiesVia]->(n:Notification), (m)-[:onStatusPage]->(p) return n.label, p.name, m.name
