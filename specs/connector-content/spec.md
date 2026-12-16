@@ -116,3 +116,5 @@ Joins the Notification providers this connector serves with the UptimeMonitor th
 - OWL: `Notification` is a sub-class of `core:ConfigurationItem`; `notifiesVia` has domain `UptimeMonitor` and range `Notification`, and `onStatusPage` has range `core:StatusPage`, so the provider and the page join over the monitor.
 - SHACL: every monitor names the providers that alert on it and the page that publishes it; a monitor with no provider emits no alert edge.
 - UQL: match (m:UptimeMonitor)-[:notifiesVia]->(n:Notification), (m)-[:onStatusPage]->(p) return n.label, p.name, m.name
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011; it resolves against pipelines' main when its hosting PR merges).
