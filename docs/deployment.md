@@ -114,6 +114,9 @@ connection set:
 | `UPTIME_KUMA_USERNAME` | (unset) | Login user (when `AUTH_TYPE=password`) |
 | `UPTIME_KUMA_PASSWORD` | (unset) | Login password (when `AUTH_TYPE=password`) |
 | `UPTIME_KUMA_TOKEN` | (unset) | Access token (when `AUTH_TYPE=token`) |
+| `UPTIME_KUMA_TIMEOUT` | `120` | Seconds to wait for the server to answer |
+| `CADDYFILE_PATH` | deployment-provided | Caddyfile parsed by the `uptime-kuma-sync` skill (or its `--caddyfile` option) |
+| `KUMA_DB_PATH` | deployment-provided | Uptime Kuma SQLite database used by the `uptime-kuma-sync` skill |
 | `HOST` | `0.0.0.0` | Bind address for HTTP transports |
 | `PORT` | `8000` | Bind port for HTTP transports |
 | `TRANSPORT` | `stdio` | `stdio`, `streamable-http`, or `sse` |
