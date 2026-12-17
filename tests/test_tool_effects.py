@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R014)."""
+"""Every hand-written tool states its effect (CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R015)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R014")
+pytestmark = pytest.mark.spec("CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R015")
 
 PACKAGE = "uptime_kuma_agent"
 
