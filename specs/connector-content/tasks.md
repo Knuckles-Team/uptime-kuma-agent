@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T009 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011 Platform administrator agent.
 - [ ] T010 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012 Service reliability engineer agent.
 - [ ] T011 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013 Status page owner agent: tell users the truth about service state through status pages and alerts.
+- [ ] T012 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R014 Every hand-written tool states its effect: read, write or destructive.
