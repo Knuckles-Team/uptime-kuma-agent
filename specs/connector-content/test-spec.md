@@ -10,6 +10,10 @@ Governing spec: [spec.md](spec.md).
 | T-004 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_access_contracts.py::test_monitor_and_heartbeat_contracts` (planned) | Test: `tests/test_access_contracts.py::test_monitor_and_heartbeat_contracts` (L2) runs the ontology certification. |
 | T-005 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R006` | `tests/unit/test_auth_timeout.py::test_default_timeout_covers_a_slow_login` | With no override the client is built with a 120 second timeout and the prompt no longer lists the retired action tools. |
 | T-006 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The packaged Turtle redeclares no core class or property. |
+| T-007 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `uptime-kuma-agent-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-008 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011` | `tests/test_agent_rows.py` | The prompt `uptime-kuma-agent-platform-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-009 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012` | `tests/test_agent_rows.py` | The prompt `uptime-kuma-agent-service-reliability-engineer` has exactly one row and the row names only tools the prompt holds. |
+| T-010 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013` | `tests/test_agent_rows.py` | The prompt `uptime-kuma-agent-status-page-owner` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

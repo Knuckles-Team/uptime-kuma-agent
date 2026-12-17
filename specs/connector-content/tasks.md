@@ -11,3 +11,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T005 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R007 The pack extends only the core ontology.
 - [x] T006 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R008 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T007 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R009 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T008 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R010 Uptime Kuma operator agent.
+- [ ] T009 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011 Platform administrator agent.
+- [ ] T010 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012 Service reliability engineer agent.
+- [ ] T011 [US1] CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013 Status page owner agent: tell users the truth about service state through status pages and alerts.

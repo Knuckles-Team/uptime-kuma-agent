@@ -59,6 +59,10 @@ The fleet operator and the engine rely on this behaviour of `uptime-kuma-agent`:
 - **FR-003**: Monitor list operation contract and recorded response for the cross-source mapping. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R003`.
 - **FR-004**: Add access contracts for monitors and heartbeats. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R002`.
 - **FR-005**: The packaged ontology extends only the core ontology and redeclares no core term (`CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R007`).
+- **FR-006**: Uptime Kuma operator agent. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R010`.
+- **FR-007**: Platform administrator agent. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011`.
+- **FR-008**: Service reliability engineer agent. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012`.
+- **FR-009**: Status page owner agent: tell users the truth about service state through status pages and alerts. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013`.
 
 ## Success Criteria
 
@@ -66,6 +70,10 @@ The fleet operator and the engine rely on this behaviour of `uptime-kuma-agent`:
 - **SC-002**: Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R005`.
 - **SC-003**: L3: a served-tool test in the connector returns the recorded fields, and the conformance kit run of `scion-sdk` passes. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R003`.
 - **SC-004**: Test: `tests/test_access_contracts.py::test_monitor_and_heartbeat_contracts` (L2) runs the ontology certification. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-005**: The prompt `uptime-kuma-agent-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R010`.
+- **SC-006**: The prompt `uptime-kuma-agent-platform-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011`.
+- **SC-007**: The prompt `uptime-kuma-agent-service-reliability-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012`.
+- **SC-008**: The prompt `uptime-kuma-agent-status-page-owner` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013`.
 
 ## Assumptions
 
@@ -85,6 +93,10 @@ Searched `specs/` of `uptime-kuma-agent` with `git grep` for the terms of this s
 | FR-003 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R003` | plan.md Production caller chain | T-003 | tests/test_service_health.py::test_served_health_contract |
 | FR-004 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-004 | tests/test_access_contracts.py::test_monitor_and_heartbeat_contracts |
 | FR-005 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R007` | plan.md Production caller chain | T-006 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-006 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+| FR-009 | `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013` | [plan.md](plan.md) | T-010 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 

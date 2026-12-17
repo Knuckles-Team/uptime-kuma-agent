@@ -67,6 +67,10 @@ None. The constitution check passed.
 - `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R005`: arbora `fleet.call` reaches the existing read tool of `uptime_kuma_agent/mcp_server.py`, whose result is validated against `uptime_kuma_agent/ontology/access_contracts.ttl`.
 - `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R003`: arbora `fleet.call` reaches the monitor list tool of `uptime_kuma_agent/mcp_server.py`; the SDK operation contract bound by the engine mapping reads its output schema.
 - `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R002`: arbora `fleet.call` reaches the typed client-method tools `uptime_kuma_get_monitors` and `uptime_kuma_get_heartbeats`; their results are validated against `uptime_kuma_agent/ontology/access_contracts.ttl`.
+- `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `uptime_kuma_agent/prompts/uptime-kuma-agent-operator.json` served by the SDK from the package.
+- `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `uptime_kuma_agent/prompts/uptime-kuma-agent-platform-administrator.json` served by the SDK from the package.
+- `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R012`: MCP `prompts/list` -> `uptime_kuma_agent/prompts/uptime-kuma-agent-service-reliability-engineer.json` served by the SDK from the package.
+- `CONN-UPTIME-KUMA-AGENT-CONNECTOR-CONTENT-R013`: MCP `prompts/list` -> `uptime_kuma_agent/prompts/uptime-kuma-agent-status-page-owner.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
