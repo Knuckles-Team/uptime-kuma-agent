@@ -51,7 +51,9 @@
       "approval_required": [
         "uptime_kuma_delete_notification",
         "uptime_kuma_delete_status_page",
-        "uptime_kuma_unpin_incident"
+        "uptime_kuma_unpin_incident",
+        "uptime_kuma_post_incident",
+        "uptime_kuma_test_notification"
       ],
       "never": [
         "Post an incident that the heartbeats do not show.",

@@ -138,7 +138,12 @@
         "uptime_kuma_setup",
         "uptime_kuma_shrink_database",
         "uptime_kuma_unpin_incident",
-        "uptime_kuma_upload_backup"
+        "uptime_kuma_upload_backup",
+        "uptime_kuma_enable_api_key",
+        "uptime_kuma_post_incident",
+        "uptime_kuma_prepare_2fa",
+        "uptime_kuma_save_2fa",
+        "uptime_kuma_test_notification"
       ],
       "never": [
         "Delete a monitor or clear heartbeat history without explicit approval.",
